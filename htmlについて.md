@@ -75,6 +75,48 @@ index.htmlのメイン画像のブロックであれば、
 基本的にブロックごとにコーディングを行います。  
 ブロックの開始は`section`で記述してください。
 ## 共通部分
+### ヘッダー要素などの共通で使用するブロックについて
+ヘッダーなど共通で使用するブロックの場合は
+```
+<header class="header-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="header-area-text">
+                    <p>サブテキスト</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+```
+のように命名します。
+`<header class="hd-area">`のように短縮しても問題ありません。
+ヘッダーのように全てのページ使用されているわけではないが、部分的に共通のブロックは
+```
+<section class="mf-bunner">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="mf-bunner-img">
+                    <img src="http://placehold.jp/600x400.png?text={メールフォームへ}" alt="">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+```
+上記のよう命名します。
+`mailform-bunner`を`mf-bunner`のように短縮します。  
+こちらのように命名して、共通部分を判断できるようにします。
+### モジュールについて
+基本的にブロック単位でコーディングを行いますが、  
+ボタンなど小さいけど同じパターンで使用するものはモジュール化をする方が管理しやすいです。
+ボタンであれば
+`<button class="btn btn-default">Default</button>`
+こちらのような形で記述します。
+モジュールに関しては特に取り決めはありません。
+scssのファイルを分ける形で管理をしてください。
 ### ヘッダーとフッターとナビゲーションについて
 ヘッダーは`header`  
 フッターは`footer`  
